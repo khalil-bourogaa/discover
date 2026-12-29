@@ -8,18 +8,19 @@
   <meta property="og:title" content="DISCOVER — See the world differently">
   <meta property="og:description" content="A realistic 3D globe, visitor guides for every country and a personal travel book.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://discover-dt1.pages.dev/">
-  <meta property="og:image" content="https://discover-dt1.pages.dev/preview.png">
+  <meta property="og:url" content="https://khalil-bourogaa.github.io/discover/">
+  <meta property="og:image" content="https://khalil-bourogaa.github.io/discover/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DISCOVER — See the world differently">
   <meta name="twitter:description" content="Explore cultures, find places and keep every journey close.">
-  <meta name="twitter:image" content="https://discover-dt1.pages.dev/preview.png">
+  <meta name="twitter:image" content="https://khalil-bourogaa.github.io/discover/preview.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080d16'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23d9b47b' font-family='Georgia,serif'%3ED%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&family=Noto+Sans+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=70">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
   <script src="https://unpkg.com/globe.gl@2.37.0/dist/globe.gl.min.js" defer></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
       <span class="cinematic-intro-kicker">A WORLD WAITING TO BE DISCOVERED</span>
       <span class="cinematic-intro-title">DISCOVER<span>.</span></span>
       <span class="cinematic-intro-caption">THE JOURNEY BEGINS HERE</span>
+      <span class="cinematic-intro-tap" data-i18n="tapToEnter">TAP ANYWHERE TO ENTER</span>
     </div>
     <button type="button" id="skipCinematicIntro">SKIP INTRO <span aria-hidden="true">↗</span></button>
     <div class="cinematic-intro-progress"><i></i></div>
@@ -68,10 +70,11 @@
     <section class="world-section section" id="world">
       <div class="section-heading reveal"><div><div class="overline"><span></span><span data-i18n="worldEyebrow">A PLANET FULL OF POSSIBILITIES</span></div><h2 data-i18n="worldTitle">Choose your <em>next world.</em></h2></div><p data-i18n="worldText">Spin the globe, pick a country, and let curiosity lead the way.</p></div>
       <div class="world-layout reveal">
-        <div class="globe-panel"><div class="globe-top"><span class="live-dot"></span><span data-i18n="liveGlobe">INTERACTIVE WORLD GLOBE</span><span class="globe-hint" data-i18n="dragHint">DRAG · ZOOM · SELECT</span></div><div id="globeViz"><div class="globe-loading" data-i18n="loadingEarth">Loading the Earth…</div></div><div class="globe-bottom"><span>🌐 <span data-i18n="earthView">EARTH VIEW</span></span><span id="globeStatus"></span></div></div>
+        <div class="globe-panel"><div class="globe-top"><span class="live-dot"></span><span data-i18n="liveGlobe">INTERACTIVE WORLD GLOBE</span><div class="globe-controls" role="toolbar" aria-label="Globe controls"><button type="button" class="gc-btn" id="globeNightBtn" aria-pressed="false" data-i18n-title="toggleNight" title="Night view">🌙</button><button type="button" class="gc-btn" id="globeSpinBtn" aria-pressed="true" data-i18n-title="toggleSpin" title="Auto-rotate">⟳</button><button type="button" class="gc-btn" id="globeFocusBtn" data-i18n-title="focusCountry" title="Focus country">◎</button></div><span class="globe-hint" data-i18n="dragHint">DRAG · ZOOM · SELECT</span></div><div id="globeViz"><div class="globe-loading" data-i18n="loadingEarth">Loading the Earth…</div></div><div class="globe-bottom"><span>🌐 <span data-i18n="earthView">EARTH VIEW</span></span><span id="globeStatus"></span></div></div>
         <aside class="country-panel">
           <div class="panel-kicker" data-i18n="findCountry">FIND A COUNTRY</div>
           <div class="searchwrap"><label class="searchbox"><span aria-hidden="true">⌕</span><input id="countrySearch" type="search" role="combobox" aria-expanded="false" aria-controls="searchResults" aria-autocomplete="list" data-i18n-ph="searchPh" placeholder="Search a country…" autocomplete="off"></label><ul id="searchResults" class="search-results" role="listbox" hidden></ul></div>
+          <div class="region-pills" id="regionPills" role="group" aria-label="Region filter"></div>
           <div class="country-select-wrap"><label for="countrySelect" data-i18n="selectCountry">SELECT COUNTRY</label><select id="countrySelect"></select></div>
           <div id="selectedCountry" class="selected-country" aria-live="polite"></div>
           <button type="button" class="btn btn-ghost surprise-btn" id="surpriseBtn"><span aria-hidden="true">🎲</span><span data-i18n="surprise">Surprise me</span></button>
@@ -83,7 +86,7 @@
 
     <section class="explore-section section" id="explore">
       <div class="section-heading reveal"><div><div class="overline"><span></span><span data-i18n="discoverMore">GO DEEPER</span></div><h2><span data-i18n="exploreTitle">Explore every</span> <em data-i18n="exploreEm">corner.</em></h2></div><p data-i18n="exploreText">From iconic landmarks to quiet hidden places, find the details that make each destination unique.</p></div>
-      <div class="country-banner" id="countryBanner"><div class="banner-bg"></div><div class="banner-copy"><span id="bannerEyebrow">COUNTRY GUIDE</span><h3 id="bannerTitle">Tunisia</h3><p id="bannerDescription"></p></div><div class="banner-index">DISCOVER / <span id="bannerNumber">001</span></div></div>
+      <div class="country-banner" id="countryBanner"><div class="banner-bg"></div><div class="banner-copy"><span id="bannerEyebrow">COUNTRY GUIDE</span><h3 id="bannerTitle">Tunisia</h3><p id="bannerDescription"></p></div><div class="banner-meta"><div class="banner-index">DISCOVER / <span id="bannerNumber">001</span></div><div class="banner-live" id="bannerLive" aria-live="polite"></div></div></div>
       <div class="country-facts" id="countryFacts"></div>
       <div class="air-strip" id="airStrip" aria-live="polite"></div>
       <div class="subheading"><div><span class="panel-kicker" data-i18n="regionsCities">REGIONS & CITIES</span><h3 data-i18n="placesWorth">Places worth the journey</h3></div><span class="subtle" id="placeCount">06 PLACES</span></div>
@@ -99,27 +102,50 @@
     <section class="moments-section section" id="moments">
       <div class="section-heading reveal"><div><div class="overline"><span></span><span data-i18n="community">TRAVEL IS BETTER SHARED</span></div><h2 data-i18n="momentsTitle">Your world, <em>in moments.</em></h2></div><div class="moments-intro"><p data-i18n="momentsText">A little window into journeys, places and memories from the Discover community.</p><button class="btn btn-primary" id="addPostBtn"><span class="plus">＋</span><span data-i18n="addPhoto">Add a photo</span></button><input type="file" id="postPhotoInput" accept="image/*" hidden></div></div>
       <div class="moments-community"><span class="moments-live-dot"></span> REAL JOURNEYS · SHARED BY TRAVELLERS</div><div class="stories-row" id="storiesRow"></div>
-      <div class="feed-tools" id="feedTools"><button type="button" class="active" data-filter="latest" data-i18n="sortLatest">Latest</button><button type="button" data-filter="popular" data-i18n="sortPopular">Popular</button><button type="button" data-filter="saved" data-i18n="sortSaved">Saved</button><button type="button" data-filter="mine" data-i18n="sortMine">My posts</button></div>
+      <div class="feed-tools" id="feedTools"><button type="button" class="active" data-filter="latest" data-i18n="sortLatest">Latest</button><button type="button" data-filter="popular" data-i18n="sortPopular">Popular</button><button type="button" data-filter="country" data-i18n="sortCountry">This country</button><button type="button" data-filter="saved" data-i18n="sortSaved">Saved</button><button type="button" data-filter="mine" data-i18n="sortMine">My posts</button></div>
       <div class="feed-grid" id="feedGrid"></div>
     </section>
 
     <section class="book-section section" id="book">
       <div class="book-intro reveal"><div class="overline"><span></span><span data-i18n="personalArchive">YOUR PERSONAL ARCHIVE</span></div><h2 data-i18n="bookTitle">A world of memories,<br><em>bound in one book.</em></h2><p data-i18n="bookText">Complete a country journey, add your own photograph, and keep a page in your personal travel book.</p><div class="book-progress"><div class="progress-label"><span data-i18n="journeyProgress">YOUR JOURNEY</span><b id="progressText">0 / 195</b></div><div class="progress-track"><span id="progressBar"></span></div></div></div>
-      <div class="bookwrap"><div class="bookshell" id="bookShell" tabindex="0" aria-label="Travel book"><div class="book3d" id="book3d" data-state="closed"></div></div></div>
-      <div class="book-ctrl"><button type="button" id="bookPrev" class="chip-btn" data-i18n-aria="bookPrev" aria-label="Previous page">←</button><span id="pageInd" aria-live="polite"></span><button type="button" id="bookNext" class="chip-btn" data-i18n-aria="bookNext" aria-label="Next page">→</button></div>
+      <div class="bookwrap"><div class="bookshell" id="bookShell" tabindex="0" aria-label="Travel book"><div class="book-desk-shadow" aria-hidden="true"></div><div class="book3d" id="book3d" data-state="closed"></div></div></div>
+      <div class="book-ctrl"><button type="button" id="bookPrev" class="chip-btn" data-i18n-aria="bookPrev" aria-label="Previous page">←</button><div class="book-dots" id="bookDots" role="tablist" aria-label="Book pages"></div><span id="pageInd" aria-live="polite"></span><button type="button" id="bookNext" class="chip-btn" data-i18n-aria="bookNext" aria-label="Next page">→</button><button type="button" id="bookSoundBtn" class="chip-btn" aria-pressed="true" data-i18n-title="bookSound" title="Page sound">🔊</button></div>
+      <div class="book-backup"><button type="button" class="chip-btn" id="exportBookBtn">↓ <span data-i18n="exportBook">Backup book</span></button><button type="button" class="chip-btn" id="importBookBtn">↑ <span data-i18n="importBook">Restore backup</span></button><input type="file" id="importBookInput" accept="application/json" hidden></div>
       <div class="challenge-area"><div class="challenge-head"><div><span class="panel-kicker" data-i18n="countryChallenge">COUNTRY CHALLENGE</span><h3 data-i18n="completeJourney">Complete a journey</h3></div><span class="challenge-step" id="challengeCountryLabel">TUNISIA · 01</span></div><div class="challenge-card"><div class="challenge-country-image" id="challengeImage"></div><div class="challenge-content"><div class="challenge-title-row"><div><span class="panel-kicker" data-i18n="yourChecklist">YOUR CHECKLIST</span><h3 id="challengeCountryName">Tunisia</h3></div><span class="challenge-percent" id="challengePercent">0%</span></div><div class="challenge-tasks" id="challengeTasks"></div><div class="challenge-photo-row"><label class="photo-upload"><span>＋</span><span data-i18n="addTravelPhoto">Add your travel photo</span><input type="file" id="memoryPhoto" accept="image/*" hidden></label><span class="photo-name" id="memoryPhotoName" data-i18n="noPhoto">No photo selected</span></div><textarea id="memoryNote" rows="2" maxlength="300" data-i18n-ph="memoryPh" placeholder="Write a little memory from this country…"></textarea><button class="btn btn-primary complete-btn" id="completeCountryBtn" disabled data-i18n="completeCountry">Complete country & add to book</button><p class="challenge-note" data-i18n="challengeNote">Tick all four experiences and add a photo to complete your page.</p></div></div></div>
     </section>
   </main>
 
-  <footer><a class="brand" href="#home"><span class="brand-mark">D</span><span>DISCOVER<span class="brand-dot">.</span><small>THE WORLD IS YOURS</small></span></a><span>MADE FOR THE CURIOUS <b>✦</b> 2026</span><a href="#home">BACK TO TOP ↑</a></footer>
-  <p class="credits">Photos: Wikipedia / Wikimedia Commons (individual licences on each file page) · Guide text: Wikivoyage &amp; Wikipedia (CC BY-SA) · Country data: REST Countries · Map: Natural Earth · Flags: flagcdn · Globe textures: three-globe</p>
+  <footer><a class="brand" href="#home"><span class="brand-mark">D</span><span>DISCOVER<span class="brand-dot">.</span><small>THE WORLD IS YOURS</small></span></a><span>MADE FOR THE CURIOUS <b>✦</b> 2026</span><div class="footer-links"><button type="button" class="footer-btn" id="replayIntroBtn" data-i18n="replayIntro">Replay intro</button><a href="#home">BACK TO TOP ↑</a></div></footer>
+  <p class="credits">Photos: Wikipedia / Wikimedia Commons (individual licences on each file page) · Guide text: Wikivoyage &amp; Wikipedia (CC BY-SA) · Weather: Open-Meteo · Country data: World Bank &amp; mledoze/countries · Map: Natural Earth · Flags: flagcdn · Globe textures: three-globe</p>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal" id="placeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle"><div class="modal-backdrop" data-close="place"></div><div class="modal-card place-modal-card"><button class="modal-close" data-close="place" aria-label="Close">×</button><div class="pm-media"><img id="pmImg" alt=""><span class="pm-tag" id="pmTag"></span></div><div class="pm-body"><h3 id="pmTitle"></h3><div class="pm-meta" id="pmMeta"></div><p id="pmDesc"></p><div class="pm-actions"><a class="btn btn-primary" id="pmDir" target="_blank" rel="noopener"><span data-i18n="airDir">Directions from airport</span> <b>↗</b></a><a class="btn btn-ghost" id="pmMaps" target="_blank" rel="noopener"><span data-i18n="mapsLink">OPEN IN MAPS ↗</span></a><button type="button" class="chip-btn" id="pmGlobe">🌐 <span data-i18n="showOnGlobe">Show on globe</span></button></div></div></div></div>
   <div class="modal" id="postModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="postTitle"><div class="modal-backdrop" data-close="modal"></div><div class="modal-card"><button class="modal-close" data-close="modal" aria-label="Close">×</button><span class="panel-kicker" data-i18n="shareMoment">SHARE A MOMENT</span><h3 id="postTitle" data-i18n="postJourney">Post your journey.</h3><img id="postPreview" alt=""><input id="postCaption" maxlength="200" data-i18n-ph="captionPh" placeholder="Write a caption…"><input id="postLocation" maxlength="80" data-i18n-ph="wherePh" placeholder="Where was this?"><select id="postCountry" aria-label="Country"></select><button class="btn btn-primary" id="publishPostBtn" data-i18n="publish">Publish moment ↗</button></div></div>
   <div class="lightbox" id="lightbox" aria-hidden="true"><button type="button" data-close="lightbox" aria-label="Close">×</button><img alt=""></div>
   <div class="story-view" id="storyView" aria-hidden="true" role="dialog" aria-modal="true"><div class="sv-stage" id="svStage"><div class="sv-img" id="svImg"></div><div class="sv-shade"></div><div class="sv-bars" id="svBars"></div><div class="sv-top"><span class="sv-who" id="svWho"></span><button type="button" class="sv-close" data-close="story" aria-label="Close">×</button></div><div class="sv-bottom"><h3 id="svTitle"></h3><p id="svCap"></p><button type="button" class="btn btn-primary" id="svGo"><span data-i18n="exploreCountry">Explore</span> <b>↗</b></button></div></div></div>
   <canvas id="confetti" aria-hidden="true"></canvas>
+  <aside id="atlasGuide" class="atlas-guide" aria-label="Interactive 3D Site Guide">
+    <div class="atlas-bubble" id="atlasBubble" role="region" aria-live="polite">
+      <div class="atlas-b-head">
+        <span class="atlas-name"><i class="atlas-dot"></i><b>ATLAS</b> · <small data-i18n="atlasRole">DISCOVER GUIDE</small><span class="atlas-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+        <div class="atlas-b-tools">
+          <select id="atlasLang" class="atlas-lang" aria-label="Guide voice language" title="Guide voice language"></select>
+          <button type="button" id="atlasSpeakBtn" class="atlas-ico" data-i18n-title="atlasSpeak" title="Speak now">▶</button>
+          <button type="button" id="atlasVoiceBtn" class="atlas-ico" aria-pressed="true" data-i18n-title="atlasVoice" title="Voice guide">🔊</button>
+          <button type="button" id="atlasMinBtn" class="atlas-ico" data-i18n-title="atlasMin" title="Minimize">×</button>
+        </div>
+      </div>
+      <div class="atlas-step-bar" id="atlasStepBar" hidden><i></i></div>
+      <div class="atlas-picker" id="atlasPicker" role="group" aria-label="Choose 3D guide"></div>
+      <p class="atlas-msg" id="atlasMsg"></p>
+      <div class="atlas-actions" id="atlasActions"></div>
+    </div>
+    <button type="button" class="atlas-stage" id="atlasStage" aria-label="Atlas 3D Guide">
+      <canvas id="atlasCanvas" width="280" height="320"></canvas>
+      <span class="atlas-badge" id="atlasBadge" data-i18n="atlasTag">GUIDE</span>
+    </button>
+  </aside>
   <button type="button" id="toTop" aria-label="Back to top">↑</button>
   <noscript><p style="position:fixed;inset:auto 0 0 0;padding:14px;background:#d9b47b;color:#111;text-align:center;z-index:999">DISCOVER needs JavaScript to run.</p></noscript>
-  <script src="script.js"></script>
+  <script src="script.js?v=71"></script>
 </body></html>

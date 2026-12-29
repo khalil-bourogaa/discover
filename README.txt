@@ -6,6 +6,14 @@ INSTALL
 3. Commit to main and wait for GitHub Pages to publish.
 4. Hard-refresh the website (Ctrl+Shift+R).
 
+UPDATES (v6)
+- Interactive 3D Talking Guides (Atlas Explorer, Nova Astronaut, Orbit Compass Bot, Kai Aviator): switch live between 4 custom WebGL 3D characters that track your cursor, animate lip-sync while talking, speak 24+ world languages, and lead a 6-step spotlight tour of the site.
+- Heirloom 3D Leather-Bound Travel Book: burnished leather cover with stitched gold spine bands, brass corners, crimson silk ribbon bookmark, stacked page edges, real-life corner dog-ear curling on hover, 1:1 mouse/touch drag-to-turn physics with spring-back, clickable page dots, optional soft paper page-turn sound, delete pages, and JSON backup/restore.
+- Cinematic transitions: atmospheric iris country transition with compass rings, smooth spring modals, and staggered card/fact choreography.
+- Realistic 3D Earth Globe: fixed overexposed lighting for natural matte terrain & deep cobalt oceans, plus Day/Night Earth toggle, auto-rotate play/pause, focus button, and continent filter pills.
+- Verified offline 195-country facts (Capital, Region, Population, Area, Languages, Currency, Coordinates — replacing deprecated REST Countries API with zero CORS errors) + live local time & real-time weather (Open-Meteo).
+- Corrected place photos & coordinates across curated countries, fixed Hero photo/label sync and Story Viewer slide loading, added Place Detail Modal, Trip Budget Estimator, Print/PDF itinerary, Audio Phrases, and Trip Map route totals.
+
 UPDATES (v5)
 - Globe: animated flight arcs from the chosen airport to every place, plus a pulsing airport marker. Picking an airport flies the camera there.
 - Cinematic country change: dark circular wipe with the country name and flag, globe pulls back then zooms in, banner photo zooms in.
